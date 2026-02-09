@@ -7,7 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 //Nota,los repos suelen ir como Transient,
 //ya que cada vez que se llama a un metodo del repo se crea una nueva instancia,por lo tanto no se guardan los datos de un metodo a otro
-builder.Services.AddTransient<RepositoryDoctoresSqlServer>();
+//builder.Services.AddTransient<IRepositoryDoctores, RepositoryDoctoresSqlServer>();
+builder.Services.AddTransient<IRepositoryDoctores, RepositoryDoctoresOracle>();
 
 Coche car = new Coche();
 car.Marca = "Cochecitoo";

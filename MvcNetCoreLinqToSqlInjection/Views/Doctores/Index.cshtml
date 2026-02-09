@@ -1,6 +1,9 @@
 ﻿@model List<Doctor>
 
 <a asp-controller="Doctores" asp-action="Create" class="btn btn-primary">Crear Doctor</a>
+<a asp-controller="Doctores" asp-action="DoctoresEspecialidad" class="btn btn-primary">Buscar doctor</a>
+
+
 @if(Model != null)
 {
     <h1>Listado doctores SqlServer y Oracle </h1>
@@ -11,6 +14,7 @@
                 <th>Nombre</th>
                 <th>Especialidad</th>
                 <th>Id Hospital</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -21,6 +25,9 @@
                     <td>@doctor.Apellido</td>
                     <td>@doctor.Especialidad</td>
                     <td>@doctor.IdHospital</td>
+                    <td>
+                        <a asp-controller="Doctores" asp-action="UpdateDoctor" asp-route-iddoctor="@doctor.IdDoctor" class="btn btn-warning">Modsificar doctor</a>
+                        <a asp-controller="Doctores" asp-action="DeleteDoctor" asp-route-iddoctor="@doctor.IdDoctor" class="btn btn-danger">Eliminar doctor</a></td>
                 </tr>
             }
         </tbody>
